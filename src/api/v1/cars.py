@@ -1,7 +1,34 @@
-from fastapi import APIRouter, Depends, HTTPException, status
-
-
+from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
+from domain.car_detector.schema import DetectionResponse, DetectionRequest
+from domain.car_detector.car_detector_service import detect_cars
+from pathlib import Path
+import shutil
+import uuid
 
 
 router = APIRouter(prefix="/ai/v1/cars", tags=["Cars"])
 
+@router.post("/detect/path", response_model=DetectionResponse)
+def detect_from_path(request: DetectionRequest):
+    """Detect vehicles from a server-side file path."""
+    try:
+        return detect_cars(request.image_path, request.conf_threshold)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/detect/upload", response_model=DetectionResponse)
+async def detect_from_upload(
+    file: UploadFile = File(...),
+    conf_threshold: float = 0.45,
+):
+    """Detect vehicles from an uploaded image file."""
+    tmp_path = Path(f"/tmp/{uuid.uuid4()}_{file.filename}")
+    try:
+        with tmp_path.open("wb") as f:
+            shutil.copyfileobj(file.file, f)
+        return detect_cars(str(tmp_path), conf_threshold)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        tmp_path.unlink(missing_ok=True)
