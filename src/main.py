@@ -1,18 +1,8 @@
 import logging
-from contextlib import asynccontextmanager
+from core.lifespan import lifespan
 from api.v1.cars import router as cars_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    """Startup / shutdown lifecycle."""
-
-    # Before yield, do things before the server starts
-    yield
-    # After yield, do things after the server stops
-
 
 
 app = FastAPI(

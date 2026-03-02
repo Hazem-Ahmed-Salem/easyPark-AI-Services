@@ -1,12 +1,13 @@
 from ultralytics import YOLO
-from pathlib import Path
-from schema import DetectionResponse, CLASS_IDS
-import shutil
-import uuid
+# from ai_models import yolo
+# from pathlib import Path
+from .schema import DetectionResponse, CLASS_IDS
+from core.config import settings
+# import shutil
+# import uuid
 
-
-def detect_cars(image_path: str, conf_threshold: float = 0.45) -> DetectionResponse:
-    model = YOLO("yolov8m.pt")
+def detect_cars(model: YOLO, image_path: str, conf_threshold: float = 0.45) -> DetectionResponse:
+    # model = YOLO(str(settings.YOLO_MODEL_PATH))
     results = model(image_path, conf=conf_threshold)[0]
 
     counter = 0
@@ -21,3 +22,4 @@ def detect_cars(image_path: str, conf_threshold: float = 0.45) -> DetectionRespo
         conf_threshold=conf_threshold,
         car_count=counter,
     )
+
