@@ -1,6 +1,6 @@
 import logging
 from contextlib import asynccontextmanager
-
+from api.v1.cars import router as cars_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -29,6 +29,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(cars_router)
 
 
 @app.get("/health", tags=["Health"])
