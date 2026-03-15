@@ -32,7 +32,7 @@ days_dict = {
 }
 
 
-class ParkingRequest(BaseModel):
+class GarageAvailRequest(BaseModel):
     ParkingLocation: Annotated[str, Field(..., description="What Parking user want")]
     TrafficConditionNearby: Annotated[str, Field(default="low", description="How is the traffic")]
     QueueLength: Annotated[int, Field(default=6, description="How many cars are in the queue")]
@@ -55,3 +55,7 @@ class ParkingRequest(BaseModel):
     @property
     def IsWeekend(self) -> int:
         return 1 if self.DayOfWeek in [4,5] else 0
+
+
+class GarageAvailResponse(BaseModel):
+    occupancy_level: float
