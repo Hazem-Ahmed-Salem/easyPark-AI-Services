@@ -2,7 +2,7 @@ from ultralytics import YOLO
 # from ai_models import yolo
 # from pathlib import Path
 from .schema import DetectionResponse, CLASS_IDS
-from core.config import settings
+from src.core.config import settings
 # import shutil
 # import uuid
 

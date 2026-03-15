@@ -1,6 +1,6 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from core.loaders import load_models, load_encoders
+from src.core.loaders import load_models, load_encoders
 
 
 @asynccontextmanager

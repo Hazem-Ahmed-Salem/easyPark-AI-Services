@@ -1,7 +1,7 @@
 import logging
-from core.lifespan import lifespan
-from api.v1.cars import router as cars_router
-from fastapi import FastAPI
+from src.core.lifespan import lifespan
+from src.api.v1.cars import router as cars_router
+from fastapi import FastAPI,Request
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -27,3 +27,20 @@ app.include_router(cars_router)
 async def health_check():
     """Simple health check endpoint."""
     return {"status": "ok"}
+
+@app.get("/gpu", tags=["GPU Check"])
+async def gpu_check(request:Request):
+    """Simple health check endpoint."""
+    import torch
+    print(torch.cuda.is_available())
+    print(torch.cuda.get_device_name(0))
+    model = request.app.state.models["car_detector"]
+    try:
+        IS_GPU_WORKING = True
+        model.to("cuda")
+    except:
+        IS_GPU_WORKING = False
+    return {
+            "Yolo Test":IS_GPU_WORKING,
+            "torch.cuda.is_available()": torch.cuda.is_available(),
+            "torch.cuda.get_device_name(0)":torch.cuda.get_device_name(0)}
