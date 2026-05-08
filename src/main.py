@@ -1,6 +1,9 @@
 import logging
 from src.core.lifespan import lifespan
 from src.api.v1.cars import router as cars_router
+from src.api.v1.chatbot import router as chatbot_router
+from src.api.v1.website import router as website_router
+
 from fastapi import FastAPI,Request
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -21,6 +24,8 @@ app.add_middleware(
 )
 
 app.include_router(cars_router)
+app.include_router(chatbot_router)
+app.include_router(website_router)
 
 
 @app.get("/health", tags=["Health"])

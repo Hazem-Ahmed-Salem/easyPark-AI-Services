@@ -9,13 +9,13 @@ park_capacity = {
     "Bibliotheca Alexandrina": 690,
     "Borg El Arab Stadium": 3103,
     "Cairo International Stadium": 3883,
-    "Cairo Opera House": 387,
-    "Cairo University Hospital": 577,
+    "Tanta University Faculty of Engineering Parking": 387,
+    "Omar Parking": 577,
     "Citystars Mall": 2803,
     "Cleopatra Mall": 1920,
-    "Dar Al Fouad Hospital": 485,
+    "Al-Sultan Parking": 485,
     "Grand Egyptian Museum": 687,
-    "Ibn Sina Hospital": 470,
+    "Emaar Delta": 470,
     "Mall of Arabia": 2937,
     "Mall of Egypt": 2009,
     "Mall of Tanta": 1322
@@ -58,4 +58,5 @@ class GarageAvailRequest(BaseModel):
 
 
 class GarageAvailResponse(BaseModel):
-    occupancy_level: float
+    ParkingLocation: Annotated[str, Field(..., description="What Parking user want")]
+    availability: float

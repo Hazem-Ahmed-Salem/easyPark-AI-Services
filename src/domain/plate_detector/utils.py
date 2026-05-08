@@ -159,6 +159,53 @@ def map_plate_text(plate_text: str):
 
     # Map each token, keep as is if not found
     mapped = [settings.PLATE_MAP.get(token, token) for token in tokens]
-
+    mapped.reverse()
     arabic_text = " ".join(mapped)
     return arabic_text
+
+def draw_detections(image_path: str, detections: list, plate_text: str):
+    """
+    Draws bounding boxes and Arabic plate text on the original image.
+
+    Args:
+        image_path  (str) : Path to the original car image.
+        detections  (list): List of dicts with x1,y1,x2,y2 from detect_plate().
+        plate_text  (str) : Arabic plate text from map_plate_text().
+
+    Returns:
+        image (numpy array): Annotated image with bounding box and plate text.
+    """
+
+    image = cv2.imread(image_path)
+    if image is None:
+        raise ValueError(f"Could not load image from: {image_path}")
+
+    h, w = image.shape[:2]
+
+    for det in detections:
+        x1, y1, x2, y2 = det["x1"], det["y1"], det["x2"], det["y2"]
+        confidence      = det["confidence"]
+
+        # Bounding box
+        color = (0, 200, 255)
+        cv2.rectangle(image, (x1, y1), (x2, y2), color, 2)
+
+        # Label: Arabic text + confidence
+        label      = f"{plate_text}  {confidence:.0%}"
+        font_scale = max(0.5, min(w, h) / 1000)
+        thickness  = 1
+        (tw, th), baseline = cv2.getTextSize(
+            label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, thickness
+        )
+
+        # Background pill
+        cv2.rectangle(image,
+                      (x1, y1 - th - baseline - 8),
+                      (x1 + tw + 8, y1),
+                      color, -1)
+
+        cv2.putText(image, label, (x1 + 4, y1 - baseline - 4),
+                    cv2.FONT_HERSHEY_SIMPLEX, font_scale,
+                    (0, 0, 0), thickness, cv2.LINE_AA)
+
+    return image

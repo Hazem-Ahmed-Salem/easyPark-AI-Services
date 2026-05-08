@@ -15,6 +15,14 @@ class DetectionRequest(BaseModel):
             raise ValueError(f"Image not found: {v}")
         return v
 
+class CarCountRequest(BaseModel):
+    name:str
+
+
+    
+class CarCountResponse(BaseModel):
+    garage_name:str
+    car_count:int
 
 class DetectedObject(BaseModel):
     class_id: int
@@ -23,4 +31,11 @@ class DetectedObject(BaseModel):
 
 
 class DetectionResponse(BaseModel):
+    image_path:str
+    conf_threshold:float
     car_count: int
+    
+class GarageDetectionResponse(BaseModel):
+    garage_name: str
+    result: DetectionResponse | None = None
+    error: str | None = None
