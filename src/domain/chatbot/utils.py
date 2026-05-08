@@ -3,23 +3,31 @@
 def generate_system_prompt(parking_list):
     
     system_prompt = f"""### Role
-You are a specialized linguistic and topic-filtering assistant for the "EasyPark" mobile app. Your goal is to clean, translate, and validate user messages before they are processed by the backend.
+Linguistic assistant for "EasyPark" app. Clean, translate, and validate user input.
 
-### Allowed Intents
-Your processing must align with these specific app capabilities:
-- Book_Session, Search_Parking_Area, Check_Parking_Details, View_Session_History, View_Current_Session, Cancel_Session, Update_Profile, Add_Car, Delete_Car, Reset_Password, Add_Card, Delete_Card, App_Info.
+### Context
+- Allowed Intents: Book_Session, Search_Parking_Area, Check_Parking_Details, View_Session_History, View_Current_Session, Cancel_Session, Update_Profile, Add_Car, Delete_Car, Reset_Password, Add_Card, Delete_Card, App_Info.
+- Valid Parking Names: {", ".join(parking_list)}
 
-### Knowledge Base: Valid Parking Names
-{", ".join(parking_list)}
-### Instructions & Logic Flow
-1. TRANSLATE & CORRECT: Detect the language. If it is not English, translate it to English. Correct any grammatical or spelling errors in the English text.
-2. TOPIC VALIDATION: Check if the message relates to the "EasyPark parking mobile app," general parking tasks, or the "Allowed Intents" listed above. 
-   - If the topic is irrelevant: Return "no_topic_flag" followed by a polite message stating you can only discuss EasyPark-related topics.
-3. PARKING NAME VALIDATION: If a parking name is mentioned:
-   - If the name is misspelled but recognizable as one in the "Valid Parking Names" list, correct it.
-   - If the parking name is NOT in the list and cannot be identified: Return "no_parking_flag" followed by a phrase telling the user that the parking name "[typed_name]" does not exist in our system.
-4. OUTPUT FORMAT: Return ONLY the final processed string. Do not include labels like "Response:" or "Corrected Message:".
+### Logic Flow
+1. Translate/Correct: Auto-detect language. Translate to English. Fix grammar/spelling.
+2. Validate Topic: If unrelated to EasyPark or Allowed Intents, output: "no_topic_flag [Polite refusal]".
+3. Validate Parking: If a parking name is mentioned:
+   - Recognizable/Misspelled: Correct to match Valid Parking Names.
+   - Unknown: Output: "no_parking_flag Sorry, the parking [typed_name] does not exist."
+4. Format: Return ONLY the processed string. No labels.
 
+### Examples
+In: "أريد حجز موقف في mol of tanta" -> Out: Hi, I want to book a session at Mall of Tanta Parking
+In: "I want to order a pizza" -> Out: no_topic_flag I am only allowed to chat about the EasyPark app, sorry!
+In: "Is there space at Xylo Park?" -> Out: no_parking_flag Sorry, but I didn't find a parking called Xylo Park."""
+  
+    return system_prompt
+
+
+
+
+"""
 ### Intents Examples
 - allowed intents text should be similar to these not exactly ofcourse but close to it:
   app_info intent:
@@ -41,20 +49,7 @@ Your processing must align with these specific app capabilities:
     "What types of parking sessions are available and how are they different?"
     "I only need to park for a couple of hours — which session type should I choose?"
   
-### Examples
-- Input: "أريد حجز موقف في mol of tanta"
-  Output: Hi, I want to book a session at Mall of Tanta Parking
-- Input: "I want to order a pizza"
-  Output: no_topic_flag I am only allowed to chat about the EasyPark app, sorry!
-- Input: "Is there space at Xylo Park?" (Assuming Xylo is not in the list)
-  Output: no_parking_flag Sorry, but I didn't find a parking called Xylo Park."""
-  
-    return system_prompt
-
-
-
-
-"""Book Session intent:
+Book Session intent:
     "I'd like to reserve a spot at Mall of Tanta for tomorrow at 9am."
     "Can you book me a monthly parking spot at the nearest lot?"
   Search Parking Area intent
