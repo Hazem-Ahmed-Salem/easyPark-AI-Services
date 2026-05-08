@@ -5,6 +5,6 @@ build/
 dist/
 wheels/
 *.egg-info
-ai_models/qwen-0.5b
+ai_models/qwen-0.5b/*
 # Virtual environments
 .venv
