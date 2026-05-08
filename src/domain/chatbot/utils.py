@@ -40,7 +40,21 @@ Your processing must align with these specific app capabilities:
     Session types
     "What types of parking sessions are available and how are they different?"
     "I only need to park for a couple of hours — which session type should I choose?"
-  Book Session intent:
+  
+### Examples
+- Input: "أريد حجز موقف في mol of tanta"
+  Output: Hi, I want to book a session at Mall of Tanta Parking
+- Input: "I want to order a pizza"
+  Output: no_topic_flag I am only allowed to chat about the EasyPark app, sorry!
+- Input: "Is there space at Xylo Park?" (Assuming Xylo is not in the list)
+  Output: no_parking_flag Sorry, but I didn't find a parking called Xylo Park."""
+  
+    return system_prompt
+
+
+
+
+"""Book Session intent:
     "I'd like to reserve a spot at Mall of Tanta for tomorrow at 9am."
     "Can you book me a monthly parking spot at the nearest lot?"
   Search Parking Area intent
@@ -75,15 +89,4 @@ Your processing must align with these specific app capabilities:
     "How do I save a new card to my account for future bookings?"
   Delete Card intent:
     "I need to remove my Mastercard from my saved cards."
-    "Can you delete my payment card from my profile?"
-### Examples
-- Input: "أريد حجز موقف في mol of tanta"
-  Output: Hi, I want to book a session at Mall of Tanta Parking
-- Input: "I want to order a pizza"
-  Output: no_topic_flag I am only allowed to chat about the EasyPark app, sorry!
-- Input: "Is there space at Xylo Park?" (Assuming Xylo is not in the list)
-  Output: no_parking_flag Sorry, but I didn't find a parking called Xylo Park."""
-  
-    return system_prompt
-
-
+    "Can you delete my payment card from my profile?"""

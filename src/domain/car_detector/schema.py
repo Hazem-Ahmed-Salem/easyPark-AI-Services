@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field, field_validator
 from pathlib import Path
+import base64
 
 CLASS_IDS = {2: "car", 5: "bus", 7: "truck"}
 
@@ -34,6 +35,15 @@ class DetectionResponse(BaseModel):
     image_path:str
     conf_threshold:float
     car_count: int
+
+class DetectionWebsiteResponse(BaseModel):
+    image_path:str
+    conf_threshold:float
+    car_count: int
+    annotated_image_path:str
+    detections:list[dict]
+    original_image_base64:str
+    annotated_image_base64:str
     
 class GarageDetectionResponse(BaseModel):
     garage_name: str

@@ -8,3 +8,5 @@ wheels/
 ai_models/qwen-0.5b/*
 # Virtual environments
 .venv
+results/
+assets/plate_detector/temp/
