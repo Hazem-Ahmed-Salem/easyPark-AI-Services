@@ -15,6 +15,7 @@ from src.domain.park_avail.schema import (
     categorical_features,
     GarageAvailResponse,
     )
+from src.domain.park_avail.services import run_model_availability
 import pandas as pd
 from pathlib import Path
 import shutil
@@ -157,20 +158,7 @@ async def count_cars_for_garages(
 async def predict_availability(request: Request, data:GarageAvailRequest):
     model = request.app.state.models["avail_predictor"]
     encoder = request.app.state.encoders["avail_encoder"]
-    input_df = pd.DataFrame([{
-        "ParkingLocation": data.ParkingLocation,
-        "Capacity": data.Capacity,
-        "TrafficConditionNearby": data.TrafficConditionNearby,
-        "QueueLength": data.QueueLength,
-        "IsSpecialDay": data.IsSpecialDay,
-        "Hour": data.Hour,
-        "DayOfWeek": data.DayOfWeek,
-        "IsWeekend": data.IsWeekend
-    }])
-
-    input_df[categorical_features] = encoder.transform(input_df[categorical_features])
-    prediction = model.predict(input_df)[0]
-
+    prediction = await run_model_availability(model,encoder,data)
     return GarageAvailResponse(
             ParkingLocation=data.ParkingLocation,
             availability=(100 - round(float(prediction),2))
