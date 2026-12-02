@@ -80,7 +80,7 @@ def generate_response(intent: str, user_input: str,generator_tokenizer,generator
 
 
 def clean_message_gemini(message: str, parking_list: list[str])-> dict :
-    api_key="AIzaSyDhnk6i7W3Rt6l-Jyw4zGdIbcbQFVBIx9I"
+    api_key=""
     client = genai.Client(api_key=api_key)
     
     system_prompt = generate_system_prompt(parking_list)
